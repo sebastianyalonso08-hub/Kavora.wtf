@@ -1,0 +1,19 @@
+{
+  "name": "kavora",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0 <25"
+  },
+  "scripts": {
+    "start": "node render-server.mjs",
+    "check": "node --check scripts/extract-assets.mjs && node --check render-server.mjs && node --check game-session-server.mjs && node --check server.js && node --check kavora-auth.js && node --check kavora-game-session.js && node --check home.js && node --check app.js && node --check studio.js && node --check gui-runtime.js && node --check world.js && node --check scripts/test-game-session.mjs",
+    "test:multiplayer": "node scripts/test-game-session.mjs",
+    "postinstall": "node scripts/extract-assets.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "fflate": "^0.8.2"
+  }
+}

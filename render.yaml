@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: kavora
+    runtime: node
+    # Free web services cannot attach persistent disks. Upgrade the service
+    # to a paid plan that supports disks before relying on durable JSON storage.
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    numInstances: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: DATA_DIR
+        value: /var/data/kavora

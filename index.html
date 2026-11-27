@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAVORA</title>
+  <base href="/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230074bd'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="home.css">
+  <link id="game-stylesheet" rel="stylesheet" href="style.css" disabled>
+</head>
+<body>
+  <div id="homepage-shell">
+    <header class="topbar" aria-label="Homepage navigation">
+      <div class="mobile-avatar-toolbar" aria-label="Avatar navigation">
+        <a class="mobile-avatar-back" href="/" aria-label="Back to Home">‹</a>
+        <button class="mobile-avatar-refresh" type="button" aria-label="Reset avatar view">↻</button>
+        <span class="mobile-avatar-toolbar-title">Avatar</span>
+        <span class="mobile-avatar-toolbar-actions" aria-hidden="true">
+          <span class="mobile-avatar-robux-icon"></span>
+          <span class="mobile-avatar-menu-icon"></span>
+        </span>
+      </div>
+      <span class="home-toolbar-title" aria-hidden="true">Home</span>
+      <a class="topbar-brand" href="/" aria-label="KAVORA home">
+        <img class="topbar-logo" src="250841_after.png" alt="KAVORA">
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="/games">Games</a>
+        <a href="/catalog">Catalog</a>
+        <a href="/develop">Develop</a>
+        <a href="/credits">CREDITS</a>
+      </nav>
+      <form class="search-form" role="search">
+        <input type="search" name="search" placeholder="Search" aria-label="Search">
+      </form>
+      <a class="robux-balance" href="/credits" aria-label="Open Credits">
+        <span class="robux-balance-icon" aria-hidden="true"></span>
+        <span id="robux-count" class="robux-balance-count" aria-live="polite">0</span>
+      </a>
+      <div class="notifications-wrap">
+        <button
+          class="notifications-button"
+          type="button"
+          aria-label="Notifications"
+          aria-controls="notifications-panel"
+          aria-expanded="false"
+        >
+          <span class="notifications-icon" aria-hidden="true"></span>
+          <span class="notifications-badge" aria-hidden="true" hidden>0</span>
+        </button>
+        <div id="notifications-panel" class="notifications-panel" hidden>
+          <h2>Notifications</h2>
+          <button class="notifications-permission-button" type="button">
+            Notify me about game plays and friend requests
+          </button>
+          <p class="notifications-status" role="status" aria-live="polite"></p>
+          <div class="notifications-list"></div>
+        </div>
+      </div>
+      <button class="home-search-button" type="button" aria-label="Search games">
+        <svg class="search-glyph" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="m15.5 15.5 5 5"></path>
+        </svg>
+      </button>
+      <button class="kavora-account-button kavora-account-button--topbar" type="button" data-kavora-account>Sign in</button>
+    </header>
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-profile">
+        <div class="profile-avatar-circle">
+          <canvas class="profile-avatar-preview" aria-label="Avatar profile picture"></canvas>
+        </div>
+        <span class="sidebar-username">Guest</span>
+      </div>
+      <div class="sidebar-divider" aria-hidden="true"></div>
+      <nav class="sidebar-nav" aria-label="Sidebar navigation">
+        <a class="sidebar-button sidebar-button--home" href="/" aria-current="page">
+          <span class="sidebar-icon sidebar-icon--home" aria-hidden="true"></span>
+          <span>Home</span>
+        </a>
+        <a class="sidebar-button sidebar-button--character" href="/character">
+          <span class="sidebar-icon sidebar-icon--character" aria-hidden="true"></span>
+          <span>Character</span>
+        </a>
+      </nav>
+    </aside>
+    <main aria-label="Homepage"></main>
+    <nav class="mobile-bottom-bar" aria-label="Mobile navigation">
+      <a class="mobile-tab mobile-tab--home" href="/" data-mobile-tab="home" aria-current="page">
+        <img src="uploads/tab_icon_home.png" alt="">
+        <span>HOME</span>
+      </a>
+      <a class="mobile-tab mobile-tab--games" href="/games" data-mobile-tab="games">
+        <img src="uploads/tab_icon_games.png" alt="">
+        <span>GAMES</span>
+      </a>
+      <a class="mobile-tab mobile-tab--avatar" href="/character" data-mobile-tab="avatar">
+        <img src="uploads/tab_icon_profile.png" alt="">
+        <span>AVATAR</span>
+      </a>
+      <a class="mobile-tab mobile-tab--catalog" href="/catalog" data-mobile-tab="catalog">
+        <img src="uploads/tab_icon_catalog.png" alt="">
+        <span>CATALOG</span>
+      </a>
+      <button
+        class="mobile-tab mobile-tab--more"
+        data-mobile-tab="more"
+        type="button"
+        aria-expanded="false"
+        aria-controls="more-panel"
+      >
+        <span class="mobile-tab-icon--more" aria-hidden="true"></span>
+        <span>MORE</span>
+      </button>
+    </nav>
+    <div id="more-panel" class="more-panel" hidden>
+      <div class="more-grid" aria-label="More features">
+        <button class="more-card" type="button" data-more-action="account" data-kavora-account-card>
+          <svg class="more-card-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="10" y="10" width="28" height="28" rx="4"></rect>
+            <path d="M24 17v14M17 24h14" style="display:none"></path>
+            <circle cx="24" cy="21" r="5"></circle>
+            <path d="M15 34c1-4.6 4-7 9-7s8 2.4 9 7"></path>
+          </svg>
+          <span data-kavora-account-label>Sign in</span>
+        </button>
+        <button class="more-card" type="button" data-more-action="profile">
+          <svg class="more-card-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="14" r="7.5"></circle>
+            <path d="M12 38c.8-7.1 5-10.8 12-10.8S35.2 30.9 36 38c-5.9 3.2-18.1 3.2-24 0Z"></path>
+          </svg>
+          <span>Profile</span>
+        </button>
+        <button class="more-card" type="button" data-more-action="create-game">
+          <svg class="more-card-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="9" y="9" width="30" height="30" rx="4"></rect>
+            <path d="M24 17v14M17 24h14"></path>
+          </svg>
+          <span>Create a Game</span>
+        </button>
+        <button class="more-card" type="button" data-more-action="settings">
+          <svg class="more-card-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24.44 4h-.88a4 4 0 0 0-4 4v.36a4 4 0 0 1-2 3.46l-.86.5a4 4 0 0 1-4 0l-.3-.16a4 4 0 0 0-5.46 1.46l-.44.76a4 4 0 0 0 1.46 5.46l.3.18a4 4 0 0 1 2 3.44v1.02a4 4 0 0 1-2 3.48l-.3.18a4 4 0 0 0-1.46 5.46l.44.76a4 4 0 0 0 5.46 1.46l.3-.16a4 4 0 0 1 4 0l.86.5a4 4 0 0 1 2 3.46V40a4 4 0 0 0 4 4h.88a4 4 0 0 0 4-4v-.36a4 4 0 0 1 2-3.46l.86-.5a4 4 0 0 1 4 0l.3.16a4 4 0 0 0 5.46-1.46l.44-.76a4 4 0 0 0-1.46-5.46l-.3-.18a4 4 0 0 1-2-3.48v-1a4 4 0 0 1 2-3.48l.3-.18a4 4 0 0 0 1.46-5.46l-.44-.76a4 4 0 0 0-5.46-1.46l-.3.16a4 4 0 0 1-4 0l-.86-.5a4 4 0 0 1-2-3.46V8a4 4 0 0 0-4-4Z"></path>
+            <circle cx="24" cy="24" r="6"></circle>
+          </svg>
+          <span>Settings</span>
+        </button>
+        <button class="more-card" type="button" data-more-action="builders">
+          <svg class="more-card-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M12 20h24v16H12zM9 20h30l-3-5H12zM16 15l8-6 8 6M16 28h16"></path>
+            <path d="M18 36v5M30 36v5"></path>
+          </svg>
+          <span>Builders Club</span>
+        </button>
+        <button class="more-card more-card--disabled" type="button" data-more-action="groups" disabled>
+          <svg class="more-card-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="17" r="6"></circle>
+            <path d="M13 37c.8-6.2 4.5-9.3 11-9.3S34.2 30.8 35 37"></path>
+            <path d="M13 22c-4.3.4-6.5 3.2-6.8 7M35 22c4.3.4 6.5 3.2 6.8 7"></path>
+            <path d="M7 37c.4-3.5 2.1-5.4 5.2-5.9M41 37c-.4-3.5-2.1-5.4-5.2-5.9"></path>
+          </svg>
+          <span>Groups</span>
+        </button>
+        <button class="more-card" type="button" data-more-action="inventory">
+          <svg class="more-card-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M13 19h22v22H13z"></path>
+            <path d="M16 19c0-6.2 3.1-10 8-10s8 3.8 8 10M13 25h22"></path>
+            <path d="M18 25v4M30 25v4"></path>
+          </svg>
+          <span>Inventory</span>
+        </button>
+        <button class="more-card" type="button" data-more-action="rules">
+          <svg class="more-card-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M11 10h26v29H11z"></path>
+            <path d="M17 18h14M17 24h14M17 30h9"></path>
+            <path d="M33 28v7M33 38h.1"></path>
+          </svg>
+          <span>Rules</span>
+        </button>
+        <button class="more-card more-card--disabled" type="button" data-more-action="trade" disabled>
+          <svg class="more-card-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="m8 18 7-7 11 11M40 30l-7 7-11-11"></path>
+            <path d="M15 11h17v7M33 37H16v-7"></path>
+          </svg>
+          <span>Trade</span>
+        </button>
+      </div>
+      <div id="more-dialog-layer" class="more-dialog-layer" hidden>
+        <div class="more-dialog" role="dialog" aria-modal="true" aria-labelledby="more-dialog-title">
+          <button class="more-dialog-close" type="button" aria-label="Close">×</button>
+          <section class="more-dialog-content" data-more-dialog="settings" hidden>
+            <h2>Settings</h2>
+            <label class="settings-toggle">
+              <span class="settings-toggle-copy">
+                <span class="settings-group-label">Chat</span>
+                <span class="settings-toggle-description">Show chat in games</span>
+              </span>
+              <input id="chat-enabled-toggle" type="checkbox" checked>
+              <span class="settings-switch" aria-hidden="true"></span>
+            </label>
+            <a class="settings-create-game" href="/studio">Create a game</a>
+          </section>
+          <section class="more-dialog-content" data-more-dialog="builders" hidden>
+            <h2>Builders Club</h2>
+            <p>Builders Club perks and membership tools will be available here soon.</p>
+            <button class="more-dialog-primary" type="button" data-more-dialog-close>Got it</button>
+          </section>
+          <section class="more-dialog-content" data-more-dialog="rules" hidden>
+            <h2>Rules</h2>
+            <ul class="more-rules-list">
+              <li>Keep the community welcoming.</li>
+              <li>Respect other players and their creations.</li>
+              <li>Play fair and protect your account.</li>
+            </ul>
+            <button class="more-dialog-primary" type="button" data-more-dialog-close>Got it</button>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="studio-shell" class="studio-surface" hidden>
+    <div class="studio-black-screen" aria-label="Studio">
+      <div class="studio-topbar studio-topbar--gray">
+        <div class="studio-file-menu-wrap">
+          <button
+            id="studio-file-menu-button"
+            class="studio-menu-tab"
+            type="button"
+            aria-expanded="false"
+            aria-controls="studio-file-menu"
+          >
+            File
+          </button>
+          <div id="studio-file-menu" class="studio-file-menu" hidden>
+            <button type="button" data-file-action="save">Save as .lbxl</button>
+            <button type="button" data-file-action="import">Import .lbxl</button>
+            <div class="studio-file-menu-separator" role="separator"></div>
+            <button type="button" data-file-action="publish">Publish to Games</button>
+            <button
+              type="button"
+              data-file-action="publish-changes"
+              data-default-label="Publish Changes"
+              disabled
+              title="Load one of your published KAVORA games to enable this"
+            >
+              Publish Changes
+            </button>
+            <div class="studio-file-menu-separator" role="separator"></div>
+            <button type="button" data-file-action="exit">Exit</button>
+          </div>
+        </div>
+        <div class="studio-help-menu-wrap">
+          <button
+            id="studio-help-menu-button"
+            class="studio-help-menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="studio-help-menu"
+          >
+            Help
+          </button>
+          <div id="studio-help-menu" class="studio-file-menu studio-help-menu" hidden>
+            <button type="button" data-help-action="documentation">Documentation</button>
+          </div>
+        </div>
+      </div>
+      <div class="studio-topbar studio-topbar--white">
+        <div class="studio-toolbar-section studio-toolbar-section--tools">
+          <div class="studio-toolbar-buttons studio-tool-controls" aria-label="Tools">
+            <button class="studio-tool-control is-active" type="button" data-studio-tool="select" aria-label="Select" aria-pressed="true" title="Select">
+              <img src="uploads/Studio_Select.png" alt="">
+              <span>Select</span>
+            </button>
+            <button class="studio-tool-control" type="button" data-studio-tool="scale" aria-label="Scale" aria-pressed="false" title="Scale">
+              <img src="uploads/Studio_Scale.png" alt="">
+              <span>Scale</span>
+            </button>
+            <button class="studio-tool-control" type="button" data-studio-tool="move" aria-label="Move" aria-pressed="false" title="Move">
+              <img src="uploads/Studio_Move.png" alt="">
+              <span>Move</span>
+            </button>
+            <button class="studio-tool-control" type="button" data-studio-tool="rotate" aria-label="Rotate" aria-pressed="false" title="Rotate">
+              <img src="uploads/Studio_Rotate.png" alt="">
+              <span>Rotate</span>
+            </button>
+            <div class="studio-tool-step-controls" aria-label="Transform increments">
+              <label class="studio-tool-step-row">
+                <span>Move:</span>
+                <input id="studio-move-step" type="number" value="1" min="0.01" step="0.01" inputmode="decimal" aria-label="Move increment in studs">
+              </label>
+              <label class="studio-tool-step-row">
+                <span>Rotate:</span>
+                <input id="studio-rotate-step" type="number" value="15" min="0.1" step="0.1" inputmode="decimal" aria-label="Rotate increment in degrees">
+              </label>
+            </div>
+          </div>
+          <div class="studio-toolbar-section-label">Tools</div>
+        </div>
+        <div class="studio-toolbar-divider" aria-hidden="true"></div>
+        <div class="studio-toolbar-section studio-toolbar-section--insert">
+          <div class="studio-toolbar-buttons">
+            <button id="studio-insert-part-button" class="studio-insert-control" type="button" title="Insert Part">
+              <img src="uploads/2026_09_05_0x5_Kleki.png" alt="">
+              <span>Part</span>
+            </button>
+            <button id="studio-insert-script-button" class="studio-insert-control studio-script-control" type="button" title="Insert Script">
+              <span class="studio-script-glyph" aria-hidden="true">{ }</span>
+              <span>Script</span>
+            </button>
+          </div>
+          <div class="studio-toolbar-section-label">Insert</div>
+        </div>
+        <div class="studio-toolbar-divider" aria-hidden="true"></div>
+        <div class="studio-toolbar-section studio-toolbar-section--test">
+          <div class="studio-toolbar-buttons">
+            <div class="studio-play-controls" aria-label="Playtest controls">
+              <button id="studio-play-button" class="studio-play-control" type="button">
+                <img src="uploads/Roblox_Debugger-Resume.png" alt="">
+                <span>Play</span>
+              </button>
+              <button id="studio-stop-button" class="studio-play-control" type="button" disabled>
+                <img src="uploads/Roblox_Debugger-Stop.png" alt="">
+                <span>Stop</span>
+              </button>
+              <button
+                id="studio-view-mode-button"
+                class="studio-play-control studio-view-mode-control"
+                type="button"
+                aria-pressed="false"
+                title="Switch to server view"
+                disabled
+              >
+                <img
+                  src="uploads/Roblox_Debugger_Breakpoints-client_2x.png"
+                  data-client-src="uploads/Roblox_Debugger_Breakpoints-client_2x.png"
+                  data-server-src="uploads/Roblox_Debugger_Breakpoints-server_2x.png"
+                  alt=""
+                >
+                <span>View: Client</span>
+              </button>
+            </div>
+          </div>
+          <div class="studio-toolbar-section-label">Test</div>
+        </div>
+        <div class="studio-toolbar-divider" aria-hidden="true"></div>
+        <div class="studio-toolbar-section studio-toolbar-section--debug">
+          <div class="studio-toolbar-buttons">
+            <button
+              id="studio-output-button"
+              class="studio-play-control studio-output-control"
+              type="button"
+              aria-pressed="false"
+              title="Toggle Output"
+            >
+              <img src="uploads/Roblox_DeveloperInspectorInspect.png" alt="">
+              <span>Output</span>
+            </button>
+          </div>
+          <div class="studio-toolbar-section-label">Debug</div>
+        </div>
+      </div>
+      <div class="studio-topbar studio-topbar--dark">
+        <div id="studio-tabs" class="studio-tabs" role="tablist" aria-label="Studio documents">
+          <button
+            class="studio-document-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-studio-tab="baseplate"
+          >
+            <span>Baseplate</span>
+          </button>
+        </div>
+      </div>
+      <div class="studio-workspace">
+        <section class="studio-panel studio-toolbox-panel" aria-label="Toolbox">
+          <div class="studio-panel-header">Toolbox</div>
+          <div class="studio-panel-body"></div>
+        </section>
+        <div class="studio-viewport-column">
+          <div
+            id="studio-viewport"
+            class="studio-viewport"
+            tabindex="0"
+            aria-label="Studio viewport. Use W A S D or the arrow keys to move. Hold the right mouse button and drag to look around."
+          >
+            <button
+              id="studio-panels-button"
+              class="studio-panels-button"
+              type="button"
+              aria-label="Toggle Explorer and Properties"
+              aria-expanded="false"
+            >Explorer</button>
+            <aside id="studio-server-player-panel" class="studio-server-player-panel" aria-label="Server players" hidden>
+              <div class="studio-server-player-panel-title">Players</div>
+              <div id="studio-server-player-list" class="studio-server-player-list"></div>
+            </aside>
+            <section id="studio-script-editor-surface" class="studio-script-editor-surface" aria-label="Luau script editor" hidden>
+              <div class="studio-script-editor-toolbar">
+                <span id="studio-script-header" class="studio-script-editor-title">Script</span>
+                <div class="studio-script-editor-actions">
+                  <span class="studio-script-language">Luau</span>
+                </div>
+              </div>
+              <div id="studio-script-editor" class="studio-code-editor" aria-label="Luau source"></div>
+            </section>
+          </div>
+          <section id="studio-output-panel" class="studio-panel studio-output-panel" aria-label="Output" hidden>
+            <div class="studio-panel-header">
+              <span>Output</span>
+            </div>
+            <div id="studio-output-log" class="studio-panel-body studio-output-log" aria-live="polite"></div>
+          </section>
+        </div>
+        <div class="studio-inspector-stack">
+          <section class="studio-panel" aria-label="Explorer">
+            <div class="studio-panel-header">Explorer</div>
+            <div class="studio-panel-body studio-explorer-tree">
+            </div>
+          </section>
+          <section class="studio-panel" aria-label="Properties">
+            <div id="studio-properties-header" class="studio-panel-header">Properties</div>
+            <div id="studio-properties-body" class="studio-panel-body studio-properties-body"></div>
+          </section>
+        </div>
+      </div>
+      <div class="studio-commandbar">
+        <input
+          class="studio-command-input"
+          type="text"
+          placeholder="Run a command..."
+          aria-label="Run a command"
+        >
+      </div>
+      <div id="studio-documentation-modal" class="studio-documentation-modal" hidden>
+        <section
+          class="studio-documentation-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="studio-documentation-title"
+        >
+          <div class="studio-documentation-header">
+            <div>
+              <h2 id="studio-documentation-title">KAVORA Documentation</h2>
+              <p>Simple Luau reference for scripting in this Studio.</p>
+            </div>
+            <button
+              id="studio-documentation-close"
+              class="studio-documentation-close"
+              type="button"
+              aria-label="Close documentation"
+            >
+              &times;
+            </button>
+          </div>
+          <div class="studio-documentation-layout">
+            <aside class="studio-documentation-sidebar" aria-label="Documentation search">
+              <label class="studio-documentation-search">
+                <span>Find documentation</span>
+                <input
+                  id="studio-documentation-search"
+                  type="search"
+                  placeholder="Search APIs..."
+                  autocomplete="off"
+                >
+              </label>
+              <nav id="studio-documentation-index" class="studio-documentation-index" aria-label="Documentation topics"></nav>
+            </aside>
+            <article id="studio-documentation-content" class="studio-documentation-content"></article>
+          </div>
+        </section>
+      </div>
+      <div id="studio-publish-modal" class="studio-publish-modal" hidden>
+        <section
+          class="studio-publish-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="studio-publish-title"
+        >
+          <div class="studio-publish-dialog-header">
+            <div>
+              <h2 id="studio-publish-title">Publish game</h2>
+              <p>Share this place and its scripts in the Games tab.</p>
+            </div>
+            <button id="studio-publish-close" class="studio-publish-close" type="button" aria-label="Close publish dialog">&times;</button>
+          </div>
+          <form id="studio-publish-form" class="studio-publish-form">
+            <label>
+              <span>Game name</span>
+              <input id="studio-publish-name" name="name" type="text" maxlength="80" required placeholder="My first game">
+            </label>
+            <label>
+              <span>Description</span>
+              <textarea id="studio-publish-description" name="description" maxlength="500" rows="4" placeholder="Tell players what to expect"></textarea>
+            </label>
+            <label class="studio-publish-thumbnail-field">
+              <span>Game thumbnail</span>
+              <input id="studio-publish-thumbnail" name="thumbnail" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required>
+              <span class="studio-publish-file-hint">PNG, JPG, WEBP, or GIF · 5 MB max</span>
+            </label>
+            <img id="studio-publish-thumbnail-preview" class="studio-publish-thumbnail-preview" alt="Thumbnail preview" hidden>
+            <p id="studio-publish-status" class="studio-publish-status" role="status" aria-live="polite"></p>
+            <div class="studio-publish-actions">
+              <button id="studio-publish-cancel" type="button">Cancel</button>
+              <button id="studio-publish-submit" class="studio-publish-submit" type="submit">Publish game</button>
+            </div>
+          </form>
+        </section>
+      </div>
+      </div>
+    </div>
+
+  <div id="game-shell" class="game-surface" hidden>
+    <main id="canvas-container" aria-label="Movement engine preview"></main>
+
+    <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+      <div class="loading-indicator">
+        <img id="loading-spinner-image" class="loading-spinner-image" alt="">
+        <img id="loading-logo" class="loading-logo" src="250841_after.png" alt="">
+      </div>
+      <div class="loading-credit">
+        <div class="loading-credit-title">Roblox HQ</div>
+        <div class="loading-credit-author">Shedletsky</div>
+      </div>
+      <div class="loading-join">Joining server</div>
+    </div>
+
+    <div class="topbar">
+      <button
+        id="home-button"
+        class="home-button"
+        type="button"
+        aria-label="Open game menu"
+        aria-expanded="false"
+        aria-controls="game-menu"
+      >
+        <img
+          src="uploads/Roblox_Menu-Hamburger.png"
+          data-default-src="uploads/Roblox_Menu-Hamburger.png"
+          data-active-src="uploads/Roblox_Menu-HamburgerDown.png"
+          alt=""
+        >
+      </button>
+      <button
+        id="chat-button"
+        class="chat-button"
+        type="button"
+        aria-label="Chat"
+        aria-expanded="false"
+        aria-controls="chat-panel"
+      >
+        <img
+          src="uploads/Roblox_Chat.png"
+          data-default-src="uploads/Roblox_Chat.png"
+          data-active-src="uploads/Roblox_ChatDown.png"
+          alt=""
+        >
+        <span class="chat-unread-badge" aria-hidden="true" hidden>0</span>
+      </button>
+      <button
+        id="online-players-button"
+        class="online-players-button"
+        type="button"
+        aria-label="Players online: 0"
+        aria-expanded="false"
+        aria-controls="online-players-panel"
+      >Players (0)</button>
+      <div class="player-hud" aria-label="Player information">
+        <div id="kavora-username" class="kavora-username">guest</div>
+        <div class="healthbar" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="healthbar-fill"></div>
+        </div>
+      </div>
+    </div>
+    <section
+      id="online-players-panel"
+      class="online-players-panel"
+      aria-label="Players online"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="online-players-title">Players Online</div>
+      <div id="online-players-list" class="online-players-list" role="list" aria-live="polite"></div>
+    </section>
+    <section
+      id="chat-panel"
+      class="chat-panel"
+      aria-label="Chat"
+      aria-hidden="true"
+      hidden
+    >
+      <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <input
+          id="chat-input"
+          class="chat-input"
+          type="text"
+          maxlength="200"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Click here or press / to chat"
+          aria-label="Chat message"
+        >
+      </form>
+    </section>
+
+    <div id="game-menu-backdrop" class="game-menu-backdrop" aria-hidden="true"></div>
+    <section id="game-menu" class="game-menu" aria-label="Game menu" aria-hidden="true">
+      <nav class="game-menu-nav" aria-label="Game menu sections" role="tablist">
+        <button
+          id="game-players-tab"
+          class="game-menu-tab is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="game-players-page"
+          data-game-tab="players"
+        >
+          <svg class="game-menu-tab-icon" viewBox="0 0 72 72" aria-hidden="true">
+            <circle cx="30" cy="22" r="13"></circle>
+            <path d="M8 58c1-12 8-19 22-19s21 7 22 19"></path>
+            <path d="M51 16c7 1 11 6 11 13s-4 12-10 14"></path>
+            <path d="M52 40c7 3 11 8 12 16"></path>
+          </svg>
+          <span>Players</span>
+        </button>
+        <button
+          id="game-settings-button"
+          class="game-menu-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="game-settings-page"
+          data-game-tab="settings"
+        >
+          <svg class="game-menu-tab-icon" viewBox="0 0 72 72" aria-hidden="true">
+            <path d="M29 7h14l2 9a21 21 0 0 1 5 3l9-2 7 12-7 6a22 22 0 0 1 0 6l7 6-7 12-9-2a21 21 0 0 1-5 3l-2 9H29l-2-9a21 21 0 0 1-5-3l-9 2-7-12 7-6a22 22 0 0 1 0-6l-7-6 7-12 9 2a21 21 0 0 1 5-3z"></path>
+            <circle cx="36" cy="38" r="10"></circle>
+          </svg>
+          <span>Settings</span>
+        </button>
+        <button
+          id="game-report-tab"
+          class="game-menu-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="game-report-page"
+          data-game-tab="report"
+        >
+          <svg class="game-menu-tab-icon" viewBox="0 0 72 72" aria-hidden="true">
+            <path d="M16 64V8"></path>
+            <path d="M17 10h39l-8 16 8 16H17"></path>
+          </svg>
+          <span>Report</span>
+        </button>
+        <button
+          id="game-help-tab"
+          class="game-menu-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="game-help-page"
+          data-game-tab="help"
+        >
+          <svg class="game-menu-tab-icon" viewBox="0 0 72 72" aria-hidden="true">
+            <circle cx="36" cy="36" r="27"></circle>
+            <path d="M28 27a9 9 0 1 1 13 8c-4 2-5 5-5 9"></path>
+            <path d="M36 55h.1"></path>
+          </svg>
+          <span>Help</span>
+        </button>
+      </nav>
+
+      <div class="game-menu-pages">
+        <div
+          id="game-players-page"
+          class="game-menu-page game-menu-page--main is-active"
+          role="tabpanel"
+          aria-labelledby="game-players-tab"
+          data-game-page="players"
+        >
+          <div class="game-menu-player-list" id="game-menu-player-list" role="list" aria-label="Players in this game"></div>
+        </div>
+
+        <div
+          id="game-settings-page"
+          class="game-menu-page game-menu-page--settings"
+          role="tabpanel"
+          aria-labelledby="game-settings-button"
+          data-game-page="settings"
+          aria-hidden="true"
+          hidden
+        >
+          <div class="game-settings-row game-settings-row--select">
+            <strong>Camera Mode</strong>
+            <button type="button" class="game-settings-value" disabled>Default (Follow)</button>
+          </div>
+          <div class="game-settings-row game-settings-row--select is-muted">
+            <strong>Movement Mode</strong>
+            <button type="button" class="game-settings-value" disabled>Default (Thumbstick)</button>
+          </div>
+          <div class="game-settings-row game-settings-row--quality">
+            <strong>Graphics Quality</strong>
+            <div class="game-quality-control">
+              <input
+                id="graphics-quality-slider"
+                class="game-settings-slider"
+                type="range"
+                min="1"
+                max="5"
+                step="1"
+                value="5"
+                aria-label="Graphics Quality"
+              >
+              <output id="graphics-quality-value" for="graphics-quality-slider">5</output>
+            </div>
+          </div>
+          <label class="game-settings-row game-settings-row--toggle" for="simple-parts-toggle">
+            <strong>Simple Parts</strong>
+            <input id="simple-parts-toggle" type="checkbox">
+            <span class="game-settings-switch" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div
+          id="game-report-page"
+          class="game-menu-page game-menu-page--report"
+          role="tabpanel"
+          aria-labelledby="game-report-tab"
+          data-game-page="report"
+          aria-hidden="true"
+          hidden
+        >
+          <div class="game-report-grid">
+            <div class="game-report-row">
+              <strong>Game or Player?</strong>
+              <span class="game-report-select">Game <span aria-hidden="true">‹ &nbsp; ›</span></span>
+            </div>
+            <div class="game-report-row is-muted">
+              <strong>Which Player?</strong>
+              <button type="button" class="game-report-select" disabled>Choose One <span aria-hidden="true">⌄</span></button>
+            </div>
+            <div class="game-report-row">
+              <strong>Type Of Abuse</strong>
+              <button type="button" class="game-report-select" disabled>Choose One <span aria-hidden="true">⌄</span></button>
+            </div>
+            <label class="game-report-description">
+              <span class="visually-hidden">Short Description</span>
+              <textarea placeholder="Short Description (Optional)" rows="4"></textarea>
+            </label>
+            <button class="game-report-submit" type="button" disabled>Submit</button>
+          </div>
+        </div>
+
+        <div
+          id="game-help-page"
+          class="game-menu-page game-menu-page--help"
+          role="tabpanel"
+          aria-labelledby="game-help-tab"
+          data-game-page="help"
+          aria-hidden="true"
+          hidden
+        >
+          <div class="game-help-list">
+            <div><strong>Move</strong><span>W A S D</span></div>
+            <div><strong>Jump</strong><span>Space</span></div>
+            <div><strong>Look around</strong><span>Mouse</span></div>
+            <div><strong>Pause menu</strong><span>Esc</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-menu-actions">
+        <button id="reset-character-button" class="game-menu-button" type="button">Reset Character</button>
+        <button id="leave-game-button" class="game-menu-button" type="button">Leave Game</button>
+        <button
+          id="resume-game-button"
+          class="game-menu-button game-menu-button--primary"
+          type="button"
+        >
+          Resume Game
+        </button>
+      </div>
+    </section>
+
+    <div id="crosshair" class="crosshair" aria-hidden="true">
+      <div class="crosshair-circle">
+        <div class="crosshair-dot"></div>
+      </div>
+    </div>
+
+    <div class="mobile-controls">
+      <div id="joystick-zone" class="joystick-container" aria-label="Move joystick">
+        <img
+          class="joystick-base"
+          src="uploads/17837698739-trimmed.png"
+          alt=""
+          aria-hidden="true"
+        >
+        <img
+          id="joystick-knob"
+          class="joystick-knob"
+          src="uploads/17837698739-trimmed__1_.png"
+          alt=""
+          aria-hidden="true"
+        >
+      </div>
+      <div class="mobile-buttons">
+        <button id="touch-shiftlock-btn" class="touch-shiftlock-btn" type="button" aria-label="Toggle Shift Lock">LOCK</button>
+        <button
+          id="touch-jump-btn"
+          class="touch-jump-btn"
+          type="button"
+          aria-label="Jump"
+          aria-pressed="false"
+          data-normal-src="uploads/17837698739-trimmed__2_.png"
+          data-pressed-src="uploads/17837698739-trimmed__3_.png"
+        >
+          <img src="uploads/17837698739-trimmed__2_.png" alt="" aria-hidden="true">
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <button id="kavora-account-button" class="kavora-account-button kavora-account-button--floating" type="button" data-kavora-account>Sign in</button>
+  <section id="kavora-auth-modal" class="kavora-auth-modal" hidden aria-label="KAVORA account">
+    <div class="kavora-auth-card" role="dialog" aria-modal="true" aria-labelledby="kavora-auth-title">
+      <button id="kavora-auth-close" class="kavora-auth-close" type="button" aria-label="Close">×</button>
+      <div class="kavora-auth-mark">K</div>
+      <h2 id="kavora-auth-title">Welcome back</h2>
+      <p id="kavora-account-name">Not signed in</p>
+      <form id="kavora-auth-form">
+        <label>Username<input name="username" type="text" minlength="3" maxlength="20" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required></label>
+        <button id="kavora-auth-submit" type="submit">Sign in</button>
+      </form>
+      <button id="kavora-auth-switch" class="kavora-auth-switch" type="button">Need an account? Register</button>
+      <button id="kavora-logout" class="kavora-auth-logout" type="button" hidden>Sign out</button>
+      <p id="kavora-auth-status" role="status" aria-live="polite"></p>
+      <small>Your account is stored securely by KAVORA.</small>
+    </div>
+  </section>
+  <script src="kavora-auth.js"></script>
+  <script src="kavora-game-session.js"></script>
+  <script type="module" src="home.js"></script>
+</body>
+</html>
