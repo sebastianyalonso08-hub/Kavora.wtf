@@ -429,6 +429,11 @@ export class PlayerController {
 
     if (this.position.y < this.fallLimit) {
       this.instantKill();
+      // instantKill() creates detached ragdoll meshes and hides the animated
+      // character rig. Do not continue into the live-player update below:
+      // it restores rig.group.visible and would render the original avatar
+      // together with its detached ragdoll copies.
+      if (this.isDead) return;
     }
 
     this.updateFallingSound(dt);

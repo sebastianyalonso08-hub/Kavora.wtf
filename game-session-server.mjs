@@ -222,12 +222,18 @@ export class GameSessionServer {
         this.rooms.delete(gameId);
         continue;
       }
-      const message = JSON.stringify({
-        type: 'snapshot', gameId, timestamp: now,
-        players: [...room.values()].map(publicState)
-      });
+      // Send each client only the other players. The local avatar is already
+      // rendered by app.js, so sending the same account back as a remote player
+      // can create a second copy of the user's own character.
       for (const player of room.values()) {
-        if (player.ws.readyState === OPEN) player.ws.send(message);
+        if (player.ws.readyState !== OPEN) continue;
+        const message = JSON.stringify({
+          type: 'snapshot', gameId, timestamp: now,
+          players: [...room.values()]
+            .filter(other => other.userId !== player.userId)
+            .map(publicState)
+        });
+        player.ws.send(message);
       }
     }
   }

@@ -1725,7 +1725,11 @@ class MovementCore {
     }
     const allStates = [...unique.values()];
     this.updateOnlinePlayers(allStates, removeMissing);
-    const states = allStates.filter(state => state.id !== this.localPlayerId);
+    // IDs normally have the same type, but normalize them here as a final
+    // guard so a numeric/string account ID can never make our own avatar
+    // become a RemotePlayer.
+    const localId = this.localPlayerId == null ? null : String(this.localPlayerId);
+    const states = allStates.filter(state => localId == null || String(state.id) !== localId);
     const seen = new Set();
     for (const state of states) {
       const id = String(state.id);

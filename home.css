@@ -6316,30 +6316,6 @@ body.ui--compact[data-page="games"] #homepage-shell .settings-wrap {
   opacity: 0.6;
 }
 
-/* Desktop notification/inbox: keep the panel visible even though the topbar
-   uses horizontal scrolling. The notification control is shared by the
-   homepage sections, not just the root Home route. */
-@media (min-width: 701px) {
-  body[data-page="home"] .notifications-panel,
-  body[data-page="games"] .notifications-panel,
-  body[data-page="character"] .notifications-panel,
-  body[data-page="catalog"] .notifications-panel,
-  body[data-page="game-detail"] .notifications-panel {
-    position: fixed;
-    top: 46px;
-    right: 18px;
-    z-index: 1000;
-  }
-}
-
-/* The inbox/notification button is available across the homepage tabs. */
-body[data-page="games"] .notifications-wrap,
-body[data-page="character"] .notifications-wrap,
-body[data-page="catalog"] .notifications-wrap,
-body[data-page="game-detail"] .notifications-wrap {
-  display: block;
-}
-
 /* The friends strip follows the reference layout at every viewport size. */
 .home-friends-bar {
   min-height: 0;
