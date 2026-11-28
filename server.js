@@ -441,11 +441,11 @@ function sanitizeFace(value) {
 }
 
 function signedInUserId(request) {
-  return request.headers.get("x-websim-user-id") || request.headers.get("x-kavora-user-id") || "";
+  return request.headers.get("x-kavora-user-id") || "";
 }
 
 function signedInUsername(request) {
-  return request.headers.get("x-websim-username") || request.headers.get("x-kavora-username") || "";
+  return request.headers.get("x-kavora-username") || "";
 }
 
 function normalizeFriendUsername(value) {
@@ -743,22 +743,6 @@ async function getRobuxBalance(env, userId) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (request.method === "GET" && url.pathname === "/api/auth/me") {
-      const userId = signedInUserId(request);
-      const username = signedInUsername(request);
-      if (!userId) return Response.json({ signedIn: false, user: null });
-      if (!env?.DB) return Response.json({ error: "Account storage is unavailable" }, { status: 503 });
-      try {
-        await env.DB.prepare(
-          "INSERT INTO kavora_accounts (user_id, username, username_key) VALUES (?, ?, ?) " +
-          "ON CONFLICT(user_id) DO UPDATE SET username = excluded.username, username_key = excluded.username_key"
-        ).bind(userId, username || "Player", (username || "Player").toLowerCase()).run();
-        return Response.json({ signedIn: true, user: { id: userId, username: username || "Player" } });
-      } catch (error) {
-        console.error("Could not load account:", error);
-        return Response.json({ error: "Could not load account" }, { status: 500 });
-      }
-    }
     if (request.method === "GET" && url.pathname === "/api/notifications") {
       const userId = signedInUserId(request);
       if (!userId) return Response.json({ signedIn: false, notifications: [], unread: 0 });
@@ -2336,13 +2320,6 @@ export default {
 };
 
 export const schema = `
-  CREATE TABLE IF NOT EXISTS kavora_accounts (
-    user_id TEXT PRIMARY KEY,
-    username TEXT NOT NULL,
-    username_key TEXT NOT NULL UNIQUE,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  );
-  CREATE INDEX IF NOT EXISTS kavora_accounts_username ON kavora_accounts (username_key);
   CREATE TABLE IF NOT EXISTS robux_ledger (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id TEXT NOT NULL,
@@ -2482,150 +2459,3 @@ export const schema = `
   CREATE INDEX IF NOT EXISTS user_notifications_user
     ON user_notifications (user_id, id);
 `;
-
-
-const sessionPlayers = new Map(); // game + stable player id -> one rendered character
-const sessionByConnection = new Map(); // socket id -> current player record
-const GAME_SESSION_ID = /^game-[a-z0-9-]{1,110}$/i;
-const SESSION_STATES = new Set(["idle", "walk", "jump", "fall", "transition", "dead"]);
-const SESSION_ANIMATIONS = new Set(["idle", "walk", "jump", "fall", "transition"]);
-const sessionClamp = (n, min, max) => Math.min(max, Math.max(min, n));
-const sessionNumber = (n, fallback = 0) => Number.isFinite(Number(n)) ? Number(n) : fallback;
-const validVector = value => Array.isArray(value) && value.length === 3 && value.every(n => Number.isFinite(Number(n)));
-const normalizedGame = value => {
-  const id = String(value || "main").slice(0, 120);
-  return id === "main" || GAME_SESSION_ID.test(id) ? id : "main";
-};
-const cleanSessionText = (value, limit = 200) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, limit);
-const sessionPublic = player => ({
-  id: player.id, username: player.username, model: "r6",
-  position: [...player.position], yaw: player.yaw, state: player.state,
-  animation: player.animation, animationTime: player.animationTime,
-  grounded: player.grounded, moving: player.moving, velocity: [...player.velocity],
-  health: player.health, bodyColors: { ...player.bodyColors }, hair: player.hair,
-  faceAccessory: player.faceAccessory, accessory: player.faceAccessory || player.hair,
-  face: player.face, shirt: player.shirt, pants: player.pants,
-  stateSequence: player.sequence, updatedAt: player.updatedAt
-});
-const sessionPlayerKey = (gameId, playerId) => gameId + "::" + playerId;
-
-export const room = {
-  tickMs: 100,
-  async onConnect() {},
-  async onMessage(conn, raw, liveRoom, env) {
-    let input = raw;
-    if (typeof raw === "string") {
-      try { input = JSON.parse(raw); } catch { return; }
-    }
-    if (!input || typeof input !== "object") return;
-    let player = sessionByConnection.get(conn.id);
-    if (input.type === "join") {
-      // A re-join on the same socket first removes its previous room record.
-      if (player) {
-        sessionByConnection.delete(conn.id);
-        if (sessionPlayers.get(player.key) === player) {
-          sessionPlayers.delete(player.key);
-          liveRoom.publish(player.topic, { type: "left", gameId: player.gameId, id: player.id });
-        }
-        conn.unsubscribe(player.topic);
-      }
-      const gameId = normalizedGame(input.gameId);
-      const playerId = conn.identity === "user" && conn.userId ? String(conn.userId) : String(conn.id);
-      const key = sessionPlayerKey(gameId, playerId);
-      const topic = "game:" + gameId;
-      const data = {
-        id: playerId, key, topic, conn,
-        username: cleanSessionText(conn.username || (conn.isAnonymous ? "Guest" : "Player"), 20),
-        gameId, position: [0, 4, 0], yaw: 0, state: "idle", animation: "idle",
-        animationTime: 0, grounded: true, moving: false, velocity: [0, 0, 0],
-        health: 100, bodyColors: {}, face: null, hair: null, faceAccessory: null,
-        shirt: null, pants: null, sequence: -1, updatedAt: Date.now(), lastPacketAt: 0, hasPosition: false
-      };
-      if (conn.identity === "user" && conn.userId && env?.DB) {
-        try {
-          const row = await env.DB.prepare("SELECT face_id, hair_id, face_accessory_id, shirt_id, pants_id, body_colors FROM avatar_loadouts WHERE user_id = ? LIMIT 1").bind(conn.userId).first();
-          if (row) {
-            data.face = row.face_id || null;
-            data.hair = row.hair_id || null;
-            data.faceAccessory = row.face_accessory_id || null;
-            data.shirt = row.shirt_id || null;
-            data.pants = row.pants_id || null;
-            try { data.bodyColors = JSON.parse(row.body_colors || "{}"); } catch {}
-          }
-        } catch (error) { console.warn("Could not load game avatar:", error); }
-      }
-      // One signed-in account may only contribute one character per game. If a
-      // second tab joins, replace its old socket instead of rendering a clone.
-      const existing = sessionPlayers.get(key);
-      if (existing && existing.conn.id !== conn.id) {
-        sessionByConnection.delete(existing.conn.id);
-        existing.conn.unsubscribe(existing.topic);
-        existing.conn.close(4001, "This account joined from another tab.");
-      }
-      conn.subscribe(topic);
-      player = data;
-      sessionPlayers.set(key, player);
-      sessionByConnection.set(conn.id, player);
-      const roster = [...sessionPlayers.values()].filter(p => p.gameId === gameId && p.key !== key).map(sessionPublic);
-      conn.send({ type: "welcome", id: playerId, gameId, players: roster });
-      liveRoom.publish(topic, { type: "join", gameId, player: sessionPublic(player) }, { except: [conn.id] });
-      return;
-    }
-    if (!player || sessionByConnection.get(conn.id) !== player || sessionPlayers.get(player.key) !== player) return;
-    if (input.gameId && normalizedGame(input.gameId) !== player.gameId) return;
-    if (input.type === "state") {
-      const now = Date.now();
-      if (now - player.lastPacketAt < 40 || !validVector(input.position)) return;
-      const sequence = Math.floor(sessionNumber(input.sequence, -1));
-      if (sequence <= player.sequence) return;
-      const next = input.position.map(n => sessionClamp(sessionNumber(n), -250, 250));
-      if (player.hasPosition) {
-        const elapsed = sessionClamp((now - player.updatedAt) / 1000, 0.04, 0.5);
-        const distance = Math.hypot(next[0] - player.position[0], next[1] - player.position[1], next[2] - player.position[2]);
-        if (distance > 70 * elapsed + 3) return;
-      }
-      player.position = next;
-      player.yaw = sessionNumber(input.yaw, player.yaw);
-      player.state = SESSION_STATES.has(input.state) ? input.state : "idle";
-      player.animation = SESSION_ANIMATIONS.has(input.animation) ? input.animation : "idle";
-      player.animationTime = sessionClamp(sessionNumber(input.animationTime), 0, 120);
-      player.grounded = Boolean(input.grounded);
-      player.moving = Boolean(input.moving);
-      player.health = sessionClamp(sessionNumber(input.health, player.health), 0, 100);
-      if (validVector(input.velocity)) player.velocity = input.velocity.map(n => sessionClamp(sessionNumber(n), -100, 100));
-      player.sequence = sequence;
-      player.updatedAt = now;
-      player.lastPacketAt = now;
-      player.hasPosition = true;
-      return;
-    }
-    if (input.type === "chat") {
-      const text = liveRoom.censor(cleanSessionText(input.text, 200));
-      if (text) liveRoom.publish(player.topic, {
-        type: "chat", gameId: player.gameId, from: player.id,
-        username: player.username, text, sentAt: Date.now()
-      });
-    }
-  },
-  async onTick(liveRoom) {
-    const byGame = new Map();
-    for (const player of sessionPlayers.values()) {
-      if (!byGame.has(player.gameId)) byGame.set(player.gameId, []);
-      byGame.get(player.gameId).push(player);
-    }
-    for (const [gameId, players] of byGame) {
-      liveRoom.publish("game:" + gameId, {
-        type: "snapshot", gameId, timestamp: Date.now(), players: players.map(sessionPublic)
-      });
-    }
-  },
-  async onClose(conn, liveRoom) {
-    const player = sessionByConnection.get(conn.id);
-    if (!player) return; // a replaced socket must not remove the new player
-    sessionByConnection.delete(conn.id);
-    if (sessionPlayers.get(player.key) !== player) return;
-    sessionPlayers.delete(player.key);
-    conn.unsubscribe(player.topic);
-    liveRoom.publish(player.topic, { type: "left", gameId: player.gameId, id: player.id });
-  }
-};
