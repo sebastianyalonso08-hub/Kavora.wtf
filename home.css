@@ -6316,6 +6316,30 @@ body.ui--compact[data-page="games"] #homepage-shell .settings-wrap {
   opacity: 0.6;
 }
 
+/* Desktop notification/inbox: keep the panel visible even though the topbar
+   uses horizontal scrolling. The notification control is shared by the
+   homepage sections, not just the root Home route. */
+@media (min-width: 701px) {
+  body[data-page="home"] .notifications-panel,
+  body[data-page="games"] .notifications-panel,
+  body[data-page="character"] .notifications-panel,
+  body[data-page="catalog"] .notifications-panel,
+  body[data-page="game-detail"] .notifications-panel {
+    position: fixed;
+    top: 46px;
+    right: 18px;
+    z-index: 1000;
+  }
+}
+
+/* The inbox/notification button is available across the homepage tabs. */
+body[data-page="games"] .notifications-wrap,
+body[data-page="character"] .notifications-wrap,
+body[data-page="catalog"] .notifications-wrap,
+body[data-page="game-detail"] .notifications-wrap {
+  display: block;
+}
+
 /* The friends strip follows the reference layout at every viewport size. */
 .home-friends-bar {
   min-height: 0;
@@ -6636,7 +6660,7 @@ body[data-page="home"] .notifications-wrap {
 body.ui--compact .kavora-account-button--topbar{display:none}
 /* Floating entry only while a game is on screen (the home shell is hidden then). */
 .kavora-account-button--floating{display:none}
-body.game-active .kavora-account-button--floating{display:none!important}
+body.game-active .kavora-account-button--floating{display:block;position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9000;padding:6px 14px;font-size:13px}
 body.game-active .kavora-account-button--floating.is-signed-in{display:none}
 .kavora-auth-card [hidden],.kavora-auth-modal [hidden]{display:none!important}
 .kavora-auth-modal{position:fixed;inset:0;z-index:10000;background:#080d16c9;display:grid;place-items:center;padding:20px;backdrop-filter:blur(7px)}
