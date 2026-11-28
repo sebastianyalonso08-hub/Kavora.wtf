@@ -46,7 +46,7 @@ body {
 
 .topbar {
   position: sticky;
-  z-index: 3;
+  z-index: 1000;
   top: 0;
   display: flex;
   align-items: center;
@@ -55,7 +55,7 @@ body {
   height: 38px;
   padding-left: 34px;
   background: rgb(0, 116, 189);
-  overflow-x: auto;
+  overflow: visible;
   white-space: nowrap;
 }
 
@@ -6916,5 +6916,16 @@ body.page-character #homepage-shell .body-part {
   body.page-character #homepage-shell .body-colors {
     margin-top: 16px;
     padding: 14px;
+  }
+}
+
+@media (min-width: 701px) {
+  /* Desktop notification/inbox dropdown must escape the topbar vertically. */
+  #homepage-shell .topbar {
+    overflow: visible;
+  }
+
+  #homepage-shell .notifications-panel {
+    z-index: 1100;
   }
 }

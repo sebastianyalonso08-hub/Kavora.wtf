@@ -3705,15 +3705,9 @@ async function mountCharacterPreview(canvas, view) {
       return;
     }
 
-    if (remoteLoadout?.body_colors) {
-      try {
-        const previous = localStorage.getItem(BODY_COLOR_STORAGE_KEY);
-        localStorage.setItem(BODY_COLOR_STORAGE_KEY, typeof remoteLoadout.body_colors === "string" ? remoteLoadout.body_colors : JSON.stringify(remoteLoadout.body_colors));
-        state.bodyColors = getSavedBodyColors(brickColors);
-        if (previous === null) localStorage.removeItem(BODY_COLOR_STORAGE_KEY);
-        else localStorage.setItem(BODY_COLOR_STORAGE_KEY, previous);
-      } catch { state.bodyColors = getSavedBodyColors(brickColors); }
-    } else state.bodyColors = getSavedBodyColors(brickColors);
+    // The character customizer reads its saved colors directly from local storage;
+    // remoteLoadout is only provided to profile previews.
+    state.bodyColors = getSavedBodyColors(brickColors);
     state.populateColors(brickColors);
     state.renderBodyParts();
 
@@ -4485,11 +4479,9 @@ async function mountAccessoryPreview(canvas, item) {
 }
 
 async function showRootLanding() {
-  let user = null;
-  try { user = await window.kavora?.getUser?.(); } catch {}
+  try { await window.kavora?.getUser?.(); } catch {}
   if (getCurrentPath() !== "/") return;
-  if (user) showHome();
-  else navigateTo("/SignUp", { replace: true });
+  showHome();
 }
 
 function showSignUp() {
@@ -4610,7 +4602,7 @@ function renderRoute(force = false) {
   if (!force && activeRouteKey === routeKey) return;
   activeRouteKey = routeKey;
   if (routeKey === "/SignUp") {
-    showSignUp();
+    navigateTo("/", { replace: true });
   } else if (routeKey === "/profile") {
     void showPlayerProfile();
   } else if (routeKey === "/") {
